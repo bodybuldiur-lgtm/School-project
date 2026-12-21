@@ -1,0 +1,245 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: #0B1120;
+    color: #fff;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1.25rem 2rem;
+}
+
+header img {
+    height: 60px;
+    width: auto;
+    object-fit: contain;
+    border-radius: 10px;
+    background-color: #fff;
+    padding: 4px;
+}
+
+nav ul {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    gap: 2rem;
+}
+
+nav a {
+    text-decoration: none;
+    color: #E2E8F0;
+    font-size: 0.95rem;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+nav a:hover {
+    color: #38BDF8;
+}
+
+hr {
+    border: none;
+    height: 1px;
+    max-width: 1200px;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3rem;
+    margin: 4rem auto;
+    padding: 0 2rem;
+    max-width: 1200px;
+}
+
+.heroContent {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.name {
+    font-size: 3rem;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.2;
+}
+
+.heroBtns {
+    display: flex;
+    gap: 1rem;
+}
+
+.hireMe {
+    display: inline-block;
+    background-color: #38BDF8;
+    color: #0B1120;
+    border-radius: 24px;
+    text-decoration: none;
+    font-weight: 700;
+    padding: 0.7rem 1.75rem;
+    box-shadow: 0 6px 18px rgba(56, 189, 248, 0.25);
+    transition: transform 0.15s ease, opacity 0.2s ease;
+}
+
+.hireMe:hover {
+    opacity: 0.92;
+    transform: translateY(-2px);
+}
+
+.heroImage {
+    width: 100%;
+    max-width: 420px;
+    height: auto;
+    object-fit: contain;
+    border-radius: 16px;
+}
+
+@media (max-width: 850px) {
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .heroBtns {
+        justify-content: center;
+    }
+
+    .name {
+        font-size: 2.1rem;
+    }
+}
+
+.aboutMe {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10rem;
+    margin: 5rem auto;
+    max-width: 1200px;
+}
+
+.textContainer {
+    display: flex;
+    flex-direction: column;
+    max-width: 520px;
+    gap: 0.6rem;
+}
+
+.textTitle {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    font-size: 1.5rem;
+}
+
+.aboutName {
+    color: white;
+    font-size: 1.5rem;
+}
+
+.aboutTitle,
+.aboutTitlee {
+    color: #38BDF8;
+    font-size: 1.5rem;
+}
+
+.aboutMePar {
+    text-align: justify;
+    color: #E2E8F0;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+.Me1{
+    color: orange;
+    font-size: 2rem;
+    font-family: 'Poppins', sans-serif;
+    margin: 2rem;
+    padding: 2rem;
+    gap: 1rem;
+}
+
+.SecureHeader {
+    width: 100%;
+    max-width: 300px;
+    height: auto;
+    object-fit: contain;
+    border-radius: 16px;
+}
+
+.works {
+    position: relative;
+    padding: 3rem 1.5rem;
+    background:
+        linear-gradient(rgba(11, 17, 32, 0.78), rgba(11, 17, 32, 0.9)),
+        url("./Background.webp") center / cover no-repeat;
+}
+
+.worksContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.projectsTitle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    width: 100%;
+    gap: 8px;
+    font-size: 2rem;
+}
+
+.works ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 1.25rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.works li {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 16px;
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(56, 189, 248, 0.2);
+    backdrop-filter: blur(4px);
+    padding: 1rem;
+    overflow: hidden;
+}
+
+.works li img {
+    width: 100%;
+    max-width: 220px; /* غيّرها لـ 180px لو عايزهم أصغر */
+    height: auto;
+    object-fit: contain;
+    border-radius: 10px;
+    transition: transform 0.25s ease;
+}
+
+.works li:hover img {
+    transform: scale(1.3);
+}
