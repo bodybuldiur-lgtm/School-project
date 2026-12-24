@@ -129,45 +129,76 @@ hr {
 .aboutMe {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 10rem;
-    margin: 5rem auto;
+    justify-content: flex-start;
+    margin: 4.5rem auto;
+    padding: 0 2rem;
     max-width: 1200px;
 }
 
 .textContainer {
     display: flex;
     flex-direction: column;
-    max-width: 520px;
-    gap: 0.6rem;
+    max-width: 650px;
+    width: 100%;
+    gap: 0.9rem;
+    padding: 2rem 2.25rem;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(56, 189, 248, 0.2);
+    border-left: 4px solid #38BDF8;
 }
 
 .textTitle {
     display: flex;
     align-items: baseline;
-    gap: 6px;
-    font-size: 1.5rem;
+    gap: 8px;
 }
 
 .aboutName {
-    color: white;
-    font-size: 1.5rem;
+    color: #fff;
+    font-size: 2rem;
+    font-weight: 700;
 }
 
 .aboutTitle,
 .aboutTitlee {
     color: #38BDF8;
-    font-size: 1.5rem;
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.aboutList {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    padding: 0;
+    margin: 0.25rem 0 0;
+}
+
+.aboutList li {
+    color: #E2E8F0;
+    font-size: 1.05rem;
+    padding: 0.55rem 0.9rem;
+    border-radius: 10px;
+    background: rgba(56, 189, 248, 0.08);
+    border-left: 3px solid #38BDF8;
+}
+
+.aboutLabel {
+    color: #38BDF8;
+    font-weight: 700;
+    margin-right: 6px;
 }
 
 .aboutMePar {
-    text-align: justify;
+    text-align: left;
     color: #E2E8F0;
-    font-size: 0.95rem;
-    line-height: 1.6;
+    font-size: 1.1rem;
+    line-height: 1.75;
 }
 
-.Me1{
+.Me1 {
     color: orange;
     font-size: 2rem;
     font-family: 'Poppins', sans-serif;
@@ -187,6 +218,7 @@ hr {
 .works {
     position: relative;
     padding: 3rem 1.5rem;
+    scroll-margin-top: 80px;
     background:
         linear-gradient(rgba(11, 17, 32, 0.78), rgba(11, 17, 32, 0.9)),
         url("./Background.webp") center / cover no-repeat;
@@ -233,7 +265,7 @@ hr {
 
 .works li img {
     width: 100%;
-    max-width: 220px; /* غيّرها لـ 180px لو عايزهم أصغر */
+    max-width: 220px;
     height: auto;
     object-fit: contain;
     border-radius: 10px;
