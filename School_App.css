@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
 
 * {
     margin: 0;
@@ -11,6 +11,19 @@
 body {
     background-color: #0B1120;
     color: #fff;
+    overflow-x: hidden;
+}
+
+/* Scroll Progress Bar */
+.scrollProgress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0%;
+    height: 3px;
+    background: linear-gradient(90deg, #38BDF8, #818CF8);
+    z-index: 999;
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.7);
 }
 
 header {
@@ -20,6 +33,7 @@ header {
     max-width: 1200px;
     margin: 0 auto;
     padding: 1.25rem 2rem;
+    animation: fadeUp 0.65s ease both;
 }
 
 header img {
@@ -72,6 +86,7 @@ hr {
     display: flex;
     flex-direction: column;
     gap: 1.25rem;
+    animation: fadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
 }
 
 .name {
@@ -81,44 +96,10 @@ hr {
     line-height: 1.2;
 }
 
-.heroBtns {
-    display: flex;
-    gap: 1rem;
-}
-
-.hireMe {
-    display: inline-block;
-    background-color: #38BDF8;
-    color: #0B1120;
-    border-radius: 24px;
-    text-decoration: none;
-    font-weight: 700;
-    padding: 0.7rem 1.75rem;
-    box-shadow: 0 6px 18px rgba(56, 189, 248, 0.25);
-    transition: transform 0.15s ease, opacity 0.2s ease;
-}
-
-.hireMe:hover {
-    opacity: 0.92;
-    transform: translateY(-2px);
-}
-
-.heroImage {
-    width: 100%;
-    max-width: 420px;
-    height: auto;
-    object-fit: contain;
-    border-radius: 16px;
-}
-
 @media (max-width: 850px) {
     .hero {
         flex-direction: column;
         text-align: center;
-    }
-
-    .heroBtns {
-        justify-content: center;
     }
 
     .name {
@@ -133,6 +114,7 @@ hr {
     margin: 4.5rem auto;
     padding: 0 2rem;
     max-width: 1200px;
+    scroll-margin-top: 80px;
 }
 
 .textContainer {
@@ -146,6 +128,7 @@ hr {
     background: rgba(255, 255, 255, 0.04);
     border: 1px solid rgba(56, 189, 248, 0.2);
     border-left: 4px solid #38BDF8;
+    animation: softGlow 4.5s ease-in-out infinite;
 }
 
 .textTitle {
@@ -185,28 +168,185 @@ hr {
     border-left: 3px solid #38BDF8;
 }
 
+.aboutList li:hover {
+    transform: translateX(6px);
+    background: rgba(56, 189, 248, 0.14);
+}
+
 .aboutLabel {
     color: #38BDF8;
     font-weight: 700;
     margin-right: 6px;
 }
 
-.aboutMePar {
-    text-align: left;
+/* Research Summary Section */
+.research {
+    padding: 4rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    scroll-margin-top: 60px;
+}
+
+.researchContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 2.25rem;
+}
+
+.researchHeader {
+    text-align: center;
+    max-width: 780px;
+    margin: 0 auto;
+}
+
+.researchBadge {
+    display: inline-block;
+    padding: 0.35rem 0.9rem;
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    color: #38BDF8;
+    font-size: 0.82rem;
+    font-weight: 600;
+    margin-bottom: 0.85rem;
+}
+
+.researchMainTitle {
+    font-size: 2.1rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 0.6rem;
+}
+
+.researchMainTitle span {
+    color: #38BDF8;
+}
+
+.researchIntro {
+    color: #CBD5E1;
+    font-size: 0.98rem;
+    line-height: 1.65;
+}
+
+.researchGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.25rem;
+}
+
+.researchCard {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(56, 189, 248, 0.2);
+    border-top: 3px solid #38BDF8;
+    border-radius: 16px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.researchCard:hover {
+    transform: translateY(-5px);
+    border-color: rgba(56, 189, 248, 0.55);
+    box-shadow: 0 14px 30px rgba(2, 6, 23, 0.55);
+}
+
+.researchCard.fullWidth {
+    grid-column: 1 / -1;
+}
+
+.researchCard h3 {
+    color: #38BDF8;
+    font-size: 1.12rem;
+    font-weight: 700;
+}
+
+.researchCard p {
     color: #E2E8F0;
-    font-size: 1.1rem;
-    line-height: 1.75;
+    font-size: 0.92rem;
+    line-height: 1.6;
 }
 
-.Me1 {
-    color: orange;
-    font-size: 2rem;
-    font-family: 'Poppins', sans-serif;
-    margin: 2rem;
-    padding: 2rem;
-    gap: 1rem;
+.researchList,
+.stepsList {
+    padding-left: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    color: #E2E8F0;
+    font-size: 0.9rem;
+    line-height: 1.55;
 }
 
+.researchList strong,
+.stepsList strong {
+    color: #fff;
+}
+
+.noteBox {
+    background: rgba(56, 189, 248, 0.08);
+    border-left: 3px solid #38BDF8;
+    padding: 0.6rem 0.85rem;
+    border-radius: 8px;
+    font-size: 0.86rem !important;
+}
+
+.miniTable {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.82rem;
+    margin-top: 0.25rem;
+}
+
+.miniTable th,
+.miniTable td {
+    padding: 0.5rem 0.55rem;
+    text-align: left;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.miniTable th {
+    color: #38BDF8;
+    font-weight: 600;
+    background: rgba(56, 189, 248, 0.08);
+}
+
+.miniTable td {
+    color: #E2E8F0;
+}
+
+.trustChain {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    margin-top: 0.35rem;
+    font-size: 0.85rem;
+    color: #38BDF8;
+    font-weight: 600;
+}
+
+.trustChain span {
+    background: rgba(56, 189, 248, 0.1);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    padding: 0.35rem 0.7rem;
+    border-radius: 8px;
+    color: #fff;
+}
+
+.checkList {
+    list-style: none;
+    padding-left: 0;
+}
+
+.checkList li::before {
+    content: "✔ ";
+    color: #38BDF8;
+    font-weight: 700;
+}
+
+/* Works / Project Ideas */
 .SecureHeader {
     width: 100%;
     max-width: 300px;
@@ -244,7 +384,7 @@ hr {
 
 .works ul {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 1.25rem;
     list-style: none;
     padding: 0;
@@ -260,7 +400,7 @@ hr {
     border: 1px solid rgba(56, 189, 248, 0.2);
     backdrop-filter: blur(4px);
     padding: 1rem;
-    overflow: hidden;
+    overflow: visible;
 }
 
 .works li img {
@@ -273,5 +413,94 @@ hr {
 }
 
 .works li:hover img {
-    transform: scale(1.3);
+    transform: scale(1.18);
+}
+
+@media (max-width: 900px) {
+    .works ul {
+        grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    }
+}
+
+/* Scroll Reveal Animations */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes softGlow {
+    0%, 100% {
+        box-shadow: 0 0 0 rgba(56, 189, 248, 0);
+    }
+    50% {
+        box-shadow: 0 0 24px rgba(56, 189, 248, 0.16);
+    }
+}
+
+.reveal {
+    opacity: 0;
+    transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0ms),
+                transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0ms),
+                border-color 0.25s ease,
+                box-shadow 0.25s ease,
+                background 0.25s ease;
+    will-change: opacity, transform;
+}
+
+.reveal[data-anim="up"] {
+    transform: translateY(28px);
+}
+
+.reveal[data-anim="left"] {
+    transform: translateX(-24px);
+}
+
+.reveal[data-anim="zoom"] {
+    transform: scale(0.93) translateY(18px);
+}
+
+.reveal.is-visible {
+    opacity: 1;
+    transform: none;
+}
+
+/* Hover states AFTER reveal so transition-delay doesn't delay hover */
+.reveal.is-visible.aboutList li:hover {
+    transform: translateX(6px);
+    background: rgba(56, 189, 248, 0.14);
+    transition-delay: 0ms;
+}
+
+.reveal.is-visible.researchCard:hover {
+    transform: translateY(-5px);
+    border-color: rgba(56, 189, 248, 0.55);
+    box-shadow: 0 14px 30px rgba(2, 6, 23, 0.55);
+    transition-delay: 0ms;
+}
+
+.reveal.is-visible.works li:hover {
+    transform: translateY(-6px) scale(1.08);
+    border-color: rgba(56, 189, 248, 0.65);
+    box-shadow: 0 16px 32px rgba(56, 189, 248, 0.22);
+    z-index: 2;
+    transition-delay: 0ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
 }
