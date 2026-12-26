@@ -8,12 +8,15 @@
 </head>
 <body>
 
+    <div class="scrollProgress" id="scrollProgress"></div>
+
     <header id="home">
         <img src="images.png" alt="Logo">
         <nav class="nav">
             <ul>
                 <li><a href="#home">Home</a></li>
                 <li><a href="#aboutMe">About Me</a></li>
+                <li><a href="#research">Research</a></li>
                 <li><a href="#project">Project</a></li>
             </ul>
         </nav>
@@ -24,52 +27,171 @@
     <section class="hero">
         <div class="heroContent">
             <h1 class="name">I'm Abdelrhman Abdallah</h1>
-            <div class="heroBtns">
-                <a class="hireMe" href="Presentation.pptx" target="_blank" rel="noopener">PowerPoint</a>
-            </div>
         </div>
-        <img src="Powerpointimage.png" alt="PowerPoint Preview" class="heroImage">
     </section>
 
     <section class="aboutMe" id="aboutMe">
-        <div class="textContainer">
+        <div class="textContainer reveal" data-anim="up">
             <div class="textTitle">
                 <h1 class="aboutName">About</h1>
                 <h1 class="aboutTitle">me</h1>
             </div>
             <ul class="aboutList">
-                <li><span class="aboutLabel">Name:</span> Abdelrhman Abdallah</li>
-                <li><span class="aboutLabel">Age:</span> 16 years old</li>
-                <li><span class="aboutLabel">School:</span> Omar Elfarouk School (Class 2/1)</li>
+                <li class="reveal" data-anim="left"><span class="aboutLabel">Name:</span> Abdelrhman Abdallah</li>
+                <li class="reveal" data-anim="left"><span class="aboutLabel">Age:</span> 16 years old</li>
+                <li class="reveal" data-anim="left"><span class="aboutLabel">School:</span> Omar Elfarouk School (Class 2/1)</li>
             </ul>
+        </div>
+    </section>
+
+    <!-- Research Summary Section -->
+    <section class="research" id="research">
+        <div class="researchContainer">
+            <div class="researchHeader reveal" data-anim="up">
+                <span class="researchBadge">Programming &amp; AI • Research Summary</span>
+                <h1 class="researchMainTitle">How Do <span>HTTPS &amp; TLS</span> Protect Our Data?</h1>
+                <p class="researchIntro">
+                    A structured summary covering why plain HTTP is unsafe, how TLS secures internet traffic,
+                    and what the padlock icon really means.
+                </p>
+            </div>
+
+            <div class="researchGrid">
+                <!-- Card 1 -->
+                <div class="researchCard reveal" data-anim="up">
+                    <h3>1. The Problem with Plain HTTP</h3>
+                    <p>Ordinary HTTP sends data as <strong>clear text</strong>—like an open postcard—leaving it exposed to 4 main threats:</p>
+                    <ul class="researchList">
+                        <li><strong>Eavesdropping:</strong> Reading data in transit (loses Confidentiality).</li>
+                        <li><strong>Tampering:</strong> Modifying data in transit (loses Integrity).</li>
+                        <li><strong>Impersonation:</strong> Fake websites pretending to be real (loses Authentication).</li>
+                        <li><strong>Replay Attack:</strong> Resending a valid request like a payment (loses Trustworthiness).</li>
+                    </ul>
+                    <p class="noteBox">Most dangerous scenario: <strong>Man-in-the-Middle (MitM)</strong> &amp; cookie theft.</p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="researchCard reveal" data-anim="up">
+                    <h3>2. Role of HTTPS &amp; TLS</h3>
+                    <p><strong>HTTPS</strong> is simply HTTP running inside an encrypted <strong>TLS</strong> channel (TLS 1.2 &amp; 1.3; older SSL and TLS 1.0/1.1 are deprecated).</p>
+                    <ul class="researchList">
+                        <li><strong>3 Core Services:</strong> Confidentiality, Integrity, and Authentication.</li>
+                        <li><strong>Network Layer:</strong> Sits between HTTP (Application) and TCP port 443 / QUIC over UDP (HTTP/3).</li>
+                        <li><strong>Handshake Protocol:</strong> Verifies server identity and agrees on keys.</li>
+                        <li><strong>Record Protocol:</strong> Splits, encrypts, and verifies data integrity.</li>
+                    </ul>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="researchCard reveal" data-anim="up">
+                    <h3>3. Hybrid Encryption</h3>
+                    <p>TLS combines two encryption types to get both <strong>speed</strong> and <strong>security</strong>:</p>
+                    <table class="miniTable">
+                        <thead>
+                            <tr>
+                                <th>Feature</th>
+                                <th>Symmetric</th>
+                                <th>Asymmetric</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Keys</td>
+                                <td>1 shared secret</td>
+                                <td>Public + Private</td>
+                            </tr>
+                            <tr>
+                                <td>Speed</td>
+                                <td>Very fast (bulk data)</td>
+                                <td>Slower (higher CPU)</td>
+                            </tr>
+                            <tr>
+                                <td>Algorithms</td>
+                                <td>AES, ChaCha20</td>
+                                <td>RSA, ECC</td>
+                            </tr>
+                            <tr>
+                                <td>Role in TLS</td>
+                                <td>Encrypting traffic</td>
+                                <td>Proving identity</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="researchCard reveal" data-anim="up">
+                    <h3>4. Hashing &amp; Digital Certificates (PKI)</h3>
+                    <p>Encryption hides data, while hash functions like <strong>SHA-256</strong> and <strong>AEAD</strong> (in TLS 1.3) detect any tampering immediately.</p>
+                    <p>Servers prove ownership using an <strong>X.509 Certificate</strong> containing the domain, public key, issuing CA, expiry date, and signature.</p>
+                    <div class="trustChain">
+                        <span>Root CA</span> → <span>Intermediate CA</span> → <span>Website Certificate</span>
+                    </div>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="researchCard fullWidth reveal" data-anim="zoom">
+                    <h3>5. The TLS 1.3 Handshake (1 RTT)</h3>
+                    <ol class="stepsList">
+                        <li><strong>ClientHello:</strong> Browser sends supported versions, random number, site name, and public key share.</li>
+                        <li><strong>ServerHello:</strong> Server picks the encryption method and sends its own public key share.</li>
+                        <li><strong>Shared Secret:</strong> Both calculate the same secret key using <strong>ECDHE</strong> without sending it over the network.</li>
+                        <li><strong>Certificate &amp; Signature:</strong> Server sends its encrypted certificate to prove its identity.</li>
+                        <li><strong>Finished:</strong> Browser verifies everything, and encrypted HTTP traffic begins.</li>
+                    </ol>
+                    <p class="noteBox"><strong>Forward Secrecy:</strong> Temporary session keys are deleted afterward, so past sessions stay safe even if the server's main key leaks later.</p>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="researchCard reveal" data-anim="up">
+                    <h3>6. Limits &amp; Padlock Truth</h3>
+                    <ul class="researchList">
+                        <li><strong>Padlock Icon:</strong> Only means the connection is encrypted—<em>not</em> that the site is honest.</li>
+                        <li><strong>HSTS:</strong> Forces browsers to always use HTTPS and blocks downgrade attacks.</li>
+                        <li><strong>Not Protected Against:</strong> Weak passwords, malware, SQL injection, database leaks, or ISPs seeing visited domain names.</li>
+                        <li><strong>Quantum Future:</strong> Browsers are adopting quantum-resistant algorithms like <strong>ML-KEM</strong>.</li>
+                    </ul>
+                </div>
+
+                <!-- Card 7 -->
+                <div class="researchCard reveal" data-anim="up">
+                    <h3>7. Safety Recommendations</h3>
+                    <ul class="researchList checkList">
+                        <li>Always check the website URL; don't rely only on the padlock.</li>
+                        <li>Never ignore browser certificate warnings.</li>
+                        <li>Enable <strong>2FA</strong> and use unique, strong passwords.</li>
+                        <li>Keep browsers and OS updated (site owners: use TLS 1.3 &amp; HSTS).</li>
+                    </ul>
+                </div>
+            </div>
         </div>
     </section>
 
     <section class="works" id="project">
         <div class="worksContainer">
-            <h1 class="projectsTitle">Project Ideas</h1>
+            <h1 class="projectsTitle reveal" data-anim="up">Project Ideas</h1>
             <ul>
-                <li>
+                <li class="reveal" data-anim="zoom">
                     <a href="#project">
                         <img src="Security_header.png" alt="Secure Header" class="SecureHeader">
                     </a>
                 </li>
-                <li>
+                <li class="reveal" data-anim="zoom">
                     <a href="#project">
                         <img src="Secure step1.png" alt="Secure Step 1" class="SecureHeader">
                     </a>
                 </li>
-                <li>
+                <li class="reveal" data-anim="zoom">
                     <a href="#project">
                         <img src="Secure step2.png" alt="Secure Step 2" class="SecureHeader">
                     </a>
                 </li>
-                <li>
+                <li class="reveal" data-anim="zoom">
                     <a href="#project">
                         <img src="Secure step3.png" alt="Secure Step 3" class="SecureHeader">
                     </a>
                 </li>
-                <li>
+                <li class="reveal" data-anim="zoom">
                     <a href="#project">
                         <img src="Secure step4.png" alt="Secure Step 4" class="SecureHeader">
                     </a>
@@ -77,6 +199,36 @@
             </ul>
         </div>
     </section>
+
+    <script>
+        // شريط تقدم السكرول في أعلى الصفحة
+        const progressBar = document.getElementById('scrollProgress');
+        window.addEventListener('scroll', () => {
+            const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+            const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const percent = scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
+            progressBar.style.width = `${percent}%`;
+        }, { passive: true });
+
+        // ظهور العناصر بسلاسة وتتابع عند النزول
+        const revealItems = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver((entries) => {
+            let visibleIndex = 0;
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.style.setProperty('--delay', `${visibleIndex * 85}ms`);
+                    entry.target.classList.add('is-visible');
+                    visibleIndex++;
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.08,
+            rootMargin: '0px 0px -35px 0px'
+        });
+
+        revealItems.forEach((el) => observer.observe(el));
+    </script>
 
 </body>
 </html>
